@@ -1,5 +1,6 @@
 package com.app.MyBooks.Service;
 
+import com.app.MyBooks.Client.LibraryClient;
 import com.app.MyBooks.Exceptions.BookNotFoundException;
 import com.app.MyBooks.Model.Entities.Book;
 import com.app.MyBooks.Model.DTO.LibraryResponse;
@@ -12,16 +13,16 @@ import java.util.List;
 @Service
 public class BooksService {
     private final BooksRepository repository;
-    private final LibraryService service;
+    private final LibraryClient client;
 
-    public BooksService(BooksRepository repository, LibraryService libraryService) {
+    public BooksService(BooksRepository repository, LibraryClient client) {
         this.repository = repository;
-        this.service = libraryService;
+        this.client = client;
     }
 
     public Book createBook(String isbn) {
-        LibraryResponse response = service.openLibraryISBN(isbn);
-        LibraryResponse responseName = service.openLibraryNameRequesition(isbn);
+        LibraryResponse response = client.openLibraryISBN(isbn);
+        LibraryResponse responseName = client.openLibraryNameRequesition(isbn);
 
         if (response == null || responseName == null) {
             throw new BookNotFoundException();

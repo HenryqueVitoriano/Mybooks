@@ -1,5 +1,6 @@
 package com.app.MyBooks.Service;
 
+import com.app.MyBooks.Client.LibraryClient;
 import com.app.MyBooks.Model.DTO.LibraryResponse;
 import com.app.MyBooks.Model.Entities.Book;
 import com.app.MyBooks.Repository.BooksRepository;
@@ -10,8 +11,6 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
@@ -22,7 +21,7 @@ class BooksServiceTest {
 
 
     @Mock
-    LibraryService libraryService;
+    LibraryClient libraryService;
     @Mock
     BooksRepository booksRepository;
 

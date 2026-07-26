@@ -4,7 +4,7 @@ import com.app.MyBooks.Model.Entities.Book;
 import com.app.MyBooks.Controllers.BooksController;
 import com.app.MyBooks.Model.Entities.BooksStatus;
 import com.app.MyBooks.Model.DTO.LibraryResponse;
-import com.app.MyBooks.Service.LibraryService;
+import com.app.MyBooks.Client.LibraryClient;
 import com.app.MyBooks.Repository.BooksRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,7 +18,7 @@ class MyBooksApplicationTests {
     @Autowired
     private BooksRepository booksRepository;
     @Autowired
-    private LibraryService libraryService;
+    private LibraryClient libraryService;
     @Autowired
     private BooksController booksControler;
 

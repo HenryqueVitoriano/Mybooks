@@ -1,4 +1,4 @@
-package com.app.MyBooks.Service;
+package com.app.MyBooks.Client;
 
 
 import com.app.MyBooks.Model.DTO.LibraryResponse;
@@ -8,7 +8,7 @@ import org.springframework.web.client.RestTemplate;
 
 @Service
 @ToString
-public class LibraryService {
+public class LibraryClient {
 
     private final RestTemplate restTemplate = new RestTemplate();
     LibraryResponse libraryResponse;

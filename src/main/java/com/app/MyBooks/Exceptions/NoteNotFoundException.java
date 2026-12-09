@@ -2,6 +2,6 @@ package com.app.MyBooks.Exceptions;
 
 public class NoteNotFoundException extends RuntimeException{
     public NoteNotFoundException(){
-        super("Note not found");
+        super("Não foi possivel encontrar essa nota");
     }
 }

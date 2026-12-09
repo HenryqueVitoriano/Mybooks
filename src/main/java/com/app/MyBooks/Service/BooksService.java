@@ -1,10 +1,12 @@
 package com.app.MyBooks.Service;
 
 import com.app.MyBooks.Client.LibraryClient;
+import com.app.MyBooks.Exceptions.BookAlreadyExist;
 import com.app.MyBooks.Exceptions.BookNotFoundException;
 import com.app.MyBooks.Model.Entities.Book;
 import com.app.MyBooks.Model.DTO.LibraryResponse;
 import com.app.MyBooks.Model.Entities.BooksStatus;
+import com.app.MyBooks.Repository.BookNotesRepository;
 import com.app.MyBooks.Repository.BooksRepository;
 import org.springframework.stereotype.Service;
 
@@ -21,6 +23,12 @@ public class BooksService {
     }
 
     public Book createBook(String isbn) {
+        Book book = repository.findByISBN(isbn);
+
+        if (book!= null){
+            throw new BookAlreadyExist();
+        }
+
         LibraryResponse response = client.openLibraryISBN(isbn);
         LibraryResponse responseName = client.openLibraryNameRequesition(isbn);
 
